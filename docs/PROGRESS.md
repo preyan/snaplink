@@ -12,6 +12,7 @@
 - [x] Phase 1: Models (`ShortLink`, `ClickEvent`), `Base62Encoder`, `AppDbContext`, `database/schema.sql`
 - [x] Phase 2: DTOs, `LinkService` (`IMemoryCache`), `LinksController`, `RedirectController`, CORS
 - [x] Health check services and OpenAPI-visible `GET /health` endpoint verified; Swagger UI enabled for Development
+- [x] Backend hardening: rate limiting, strict CORS, forwarded headers, security headers, and URL validation
 - [ ] Phase 3: NeonDB `user-secrets` + EF Core `InitialCreate` migration
 - [ ] Phase 4: Angular minimal theme (`styles.scss`), `LinkService` (Signals), routing
 - [ ] Phase 5: Home view, QR modal (`qrcode`), Toast notifications
