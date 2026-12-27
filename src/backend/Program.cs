@@ -170,3 +170,5 @@ sealed class ExceptionHandler(ILogger<ExceptionHandler> logger) : IExceptionHand
         return true;
     }
 }
+
+public partial class Program;
