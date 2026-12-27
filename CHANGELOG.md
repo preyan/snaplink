@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added `AddHealthChecks()` and an OpenAPI-visible `GET /health` endpoint backed by `HealthCheckService`, with healthy and RFC 7807 unhealthy responses; verified Swagger UI and OpenAPI at `/swagger` and `/swagger/v1/swagger.json`.
+- Added Phase 2 backend API foundation: ProblemDetails and global exception handling, Swagger/OpenAPI UI, health endpoint, link DTOs, cached link service, CRUD/statistics endpoints, and redirect handling.
 - Added Phase 1 backend foundation: `ShortLink` and `ClickEvent` models, Base62 encoder, EF Core PostgreSQL `AppDbContext`, and raw PostgreSQL schema DDL.
 - Initialized Git repository and project folder structure (`.github`, `.vscode`, `database`, `docs`, `src`, `tests`).
 - Scaffolded .NET 10 Web API backend (`src/backend/SnapLink.Api`).
