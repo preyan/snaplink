@@ -1,7 +1,7 @@
 # SnapLink — Build Progress
 
 ## Current Status
-- **Active Phase:** Phase 4 — Angular Foundation
+- **Active Phase:** Phase 7 — Open-source polish
 - **Last Working Build:** Backend: Phase 2 links API and Phase 3 NeonDB integration verified; Frontend: Scaffolded
 - **Known Ports:** Backend HTTPS: `TBD` | Angular: `http://localhost:4200`
 
@@ -15,7 +15,7 @@
 - [x] Backend hardening: partitioned write/redirect rate-limit policies, strict configured CORS origins, forwarded headers, security headers, and HTTP/HTTPS URL validation (2048-character maximum)
 - [x] Phase 3: NeonDB production branch connected through Npgsql user-secrets and `database/schema.sql` applied
 - [ ] EF Core `InitialCreate` migration (optional follow-up to the raw schema deployment)
-- [ ] Phase 4: Angular minimal theme (`styles.scss`), `LinkService` (Signals), routing
-- [ ] Phase 5: Home view, QR modal (`qrcode`), Toast notifications
-- [ ] Phase 6: Analytics view (KPI cards + Chart.js 7-day bar chart)
+- [x] Phase 4: Angular minimal theme (`styles.scss`), typed `LinkService`, routing, and monochrome Tailwind foundation
+- [x] Phase 5: Home view, QR modal (`qrcode`), copy/delete controls, and toast notifications
+- [x] Phase 6: Analytics view (KPI cards, Chart.js 7-day bar chart, referrers, recent clicks)
 - [ ] Phase 7: Open-source polish (`LICENSE`, `CONTRIBUTING.md`, `README.md`, `vercel.json`)
