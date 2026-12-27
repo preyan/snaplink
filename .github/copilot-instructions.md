@@ -19,3 +19,8 @@
 ## Git Hygiene
 - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Keep commits small, logical, and always leave the build green.
+
+## Added Standards
+- **Backend OpenAPI/Swagger:** Enable Swagger UI (`/swagger`) in Development (using `Swashbuckle.AspNetCore` or `Microsoft.AspNetCore.OpenApi` + Swagger UI) with clear XML/endpoint summaries and response status codes.
+- **Backend Best Practices:** Add global exception handling returning RFC 7807 `ProblemDetails`, input validation, structured logging via `ILogger`, and a `GET /health` endpoint.
+- **Frontend Styling:** Use **Tailwind CSS** (minimal monochrome palette mapped to CSS variables in `styles.scss`, `1px` borders, no heavy shadows or gradients) plus clean accessibility (`aria-label`, keyboard focus states).
