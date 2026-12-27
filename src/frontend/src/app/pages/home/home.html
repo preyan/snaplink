@@ -7,7 +7,7 @@
     <input id="longUrl" formControlName="longUrl" type="url" placeholder="https://example.com"
       class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5" />
     @if (form.controls.longUrl.touched && form.controls.longUrl.invalid) {
-      <p class="mt-2 text-sm">Enter a valid URL.</p>
+      <p class="mt-2 text-sm" role="alert">Enter an http:// or https:// URL.</p>
     }
 
     <details class="mt-4">

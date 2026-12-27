@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { toDataURL } from 'qrcode';
 import { environment } from '../../../environments/environment';
@@ -25,7 +25,14 @@ export class Home {
   protected readonly qrLink = signal<ShortLinkResponse | null>(null);
 
   protected readonly form = this.fb.nonNullable.group({
-    longUrl: ['', [Validators.required]],
+    longUrl: ['', [Validators.required, (control: AbstractControl): ValidationErrors | null => {
+      try {
+        const url = new URL(control.value);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? null : { scheme: true };
+      } catch {
+        return { url: true };
+      }
+    }]],
     customAlias: [''],
     expiresAt: ['']
   });
