@@ -19,6 +19,15 @@
 ## Git Hygiene
 - Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`).
 - Keep commits small, logical, and always leave the build green.
+- Work directly on `main` only for this repository; do not create feature branches.
+
+## Workspace Skills
+Project skills are maintained under `.github/skills/` (not `.agents/` or `.codex/`). Relevant installed skills include:
+- `angular-developer` for Angular implementation and architecture.
+- `neon-postgres` for Neon/PostgreSQL connection and platform work.
+- `postgres-best-practices` for schema, indexing, migrations, and query guidance.
+- `impeccable` for frontend design and UI polish.
+- SnapLink-specific skills such as `debug-snaplink`, `ef-migration`, and `snaplink-checkpoint`.
 
 ## Added Standards
 - **Backend OpenAPI/Swagger:** Enable Swagger UI (`/swagger`) in Development (using `Swashbuckle.AspNetCore` or `Microsoft.AspNetCore.OpenApi` + Swagger UI) with clear XML/endpoint summaries and response status codes.
