@@ -13,7 +13,7 @@
 
 ## API Endpoints
 - `POST /api/links` — Create short link (Base62 from DB ID or custom alias)
-- `GET /api/links` — List links (supports search filter)
+- `GET /api/links` — Paginated, ordered list of links (pagination via `page`/`pageSize`; no search filter currently)
 - `GET /api/links/{code}/stats` — Link metadata, 7-day daily counts, top referrers, and recent clicks
 - `DELETE /api/links/{code}` — Delete link
 - `GET /{code}` — Redirect (`302`), `404` if missing, `410` if expired
