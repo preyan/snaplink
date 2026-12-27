@@ -1,12 +1,14 @@
 namespace SnapLink.Api.DTOs;
 
-/// <summary>Analytics for a short link.</summary>
-public sealed record LinkAnalyticsResponse(
+/// <summary>Link metadata and analytics returned by the API.</summary>
+public sealed record LinkStatsResponse(
+    long Id,
     string ShortCode,
-    string OriginalUrl,
-    long ClickCount,
+    string ShortUrl,
+    string LongUrl,
     DateTimeOffset CreatedAt,
     DateTimeOffset? ExpiresAt,
+    long ClickCount,
     IReadOnlyList<DailyClickCount> DailyClicks,
     IReadOnlyList<ReferrerCount> TopReferrers,
     IReadOnlyList<ClickEventResponse> RecentClicks);

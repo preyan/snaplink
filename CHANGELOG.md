@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Implemented Phase 2 backend links API: requested create/list/stats/delete/redirect endpoints, Base62/custom aliases, memory-cache redirects, asynchronous click recording, and analytics DTOs.
 - Documented the implemented Phase 1 and Phase 2 backend state, including Npgsql/EF Core foundation, health and Swagger/OpenAPI, API hardening, and main-branch-only Git workflow.
 - Added backend hardening: partitioned write and redirect rate-limit policies with RFC 7807 429 responses, health endpoint rate-limit opt-out, strict configured CORS origins, forwarded-header support, security headers, and HTTP(S) URL length validation.
 - Added `AddHealthChecks()` and an OpenAPI-visible `GET /health` endpoint backed by `HealthCheckService`, with healthy and RFC 7807 unhealthy responses; verified Swagger UI and OpenAPI at `/swagger` and `/swagger/v1/swagger.json`.

@@ -4,11 +4,11 @@ namespace SnapLink.Api.Services;
 
 public interface ILinkService
 {
-    Task<LinkResponse?> CreateAsync(CreateLinkRequest request, CancellationToken cancellationToken);
+    Task<ShortLinkResponse?> CreateAsync(CreateLinkRequest request, CancellationToken cancellationToken);
 
     Task<PagedLinksResponse> ListAsync(int page, int pageSize, CancellationToken cancellationToken);
 
-    Task<LinkAnalyticsResponse?> GetStatsAsync(string code, CancellationToken cancellationToken);
+    Task<LinkStatsResponse?> GetStatsAsync(string code, CancellationToken cancellationToken);
 
     Task<bool> DeleteAsync(string code, CancellationToken cancellationToken);
 

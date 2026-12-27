@@ -39,7 +39,7 @@ public sealed class RedirectController(ILinkService linkService) : ControllerBas
             });
         }
 
-        await linkService.RecordClickAsync(
+        _ = linkService.RecordClickAsync(
             code,
             Request.Headers.Referer.ToString(),
             Request.Headers.UserAgent.ToString(),

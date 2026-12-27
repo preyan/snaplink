@@ -11,7 +11,7 @@ public sealed class LinksController(ILinkService linkService) : ControllerBase
 {
     [HttpPost]
     [EnableRateLimiting("write-policy")]
-    [ProducesResponseType<LinkResponse>(StatusCodes.Status201Created)]
+    [ProducesResponseType<ShortLinkResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Create(
@@ -51,7 +51,7 @@ public sealed class LinksController(ILinkService linkService) : ControllerBase
         Ok(await linkService.ListAsync(page, pageSize, cancellationToken));
 
     [HttpGet("{code}/stats")]
-    [ProducesResponseType<LinkAnalyticsResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType<LinkStatsResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Stats(string code, CancellationToken cancellationToken)
     {

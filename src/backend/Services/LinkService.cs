@@ -1,16 +1,20 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.DependencyInjection;
 using SnapLink.Api.Data;
 using SnapLink.Api.DTOs;
 using SnapLink.Api.Models;
 
 namespace SnapLink.Api.Services;
 
-public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : ILinkService
+public sealed class LinkService(
+    AppDbContext dbContext,
+    IMemoryCache cache,
+    IServiceScopeFactory scopeFactory) : ILinkService
 {
     private static string CacheKey(string code) => $"short-link:{code}";
 
-    public async Task<LinkResponse?> CreateAsync(CreateLinkRequest request, CancellationToken cancellationToken)
+    public async Task<ShortLinkResponse?> CreateAsync(CreateLinkRequest request, CancellationToken cancellationToken)
     {
         if (request.LongUrl.Length > 2048)
         {
@@ -85,7 +89,7 @@ public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : IL
             totalCount);
     }
 
-    public async Task<LinkAnalyticsResponse?> GetStatsAsync(string code, CancellationToken cancellationToken)
+    public async Task<LinkStatsResponse?> GetStatsAsync(string code, CancellationToken cancellationToken)
     {
         var link = await dbContext.ShortLinks
             .AsNoTracking()
@@ -124,12 +128,14 @@ public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : IL
             .Take(10)
             .ToList();
 
-        return new LinkAnalyticsResponse(
+        return new LinkStatsResponse(
+            link.Id,
             link.ShortCode,
+            $"/{link.ShortCode}",
             link.OriginalUrl,
-            link.ClickCount,
             link.CreatedAt,
             link.ExpiresAt,
+            link.ClickCount,
             daily,
             referrers,
             recent);
@@ -154,9 +160,13 @@ public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : IL
     {
         if (cache.TryGetValue(CacheKey(code), out (string TargetUrl, DateTimeOffset? ExpiresAt) cached))
         {
-            return cached.ExpiresAt.HasValue && cached.ExpiresAt.Value <= DateTimeOffset.UtcNow
-                ? (null, true)
-                : (cached.TargetUrl, false);
+            if (cached.ExpiresAt.HasValue && cached.ExpiresAt.Value <= DateTimeOffset.UtcNow)
+            {
+                cache.Remove(CacheKey(code));
+                return (null, true);
+            }
+
+            return (cached.TargetUrl, false);
         }
 
         var link = await dbContext.ShortLinks
@@ -169,7 +179,7 @@ public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : IL
 
         if (link.ExpiresAt.HasValue && link.ExpiresAt.Value <= DateTimeOffset.UtcNow)
         {
-            cache.Set(CacheKey(code), (link.OriginalUrl, link.ExpiresAt));
+            cache.Remove(CacheKey(code));
             return (null, true);
         }
 
@@ -177,28 +187,34 @@ public sealed class LinkService(AppDbContext dbContext, IMemoryCache cache) : IL
         return (link.OriginalUrl, false);
     }
 
-    public async Task RecordClickAsync(string code, string? referrer, string? userAgent, CancellationToken cancellationToken)
+    public Task RecordClickAsync(string code, string? referrer, string? userAgent, CancellationToken cancellationToken)
     {
-        var link = await dbContext.ShortLinks
-            .SingleOrDefaultAsync(shortLink => shortLink.ShortCode == code, cancellationToken);
-        if (link is null)
+        _ = Task.Run(async () =>
         {
-            return;
-        }
+            await using var scope = scopeFactory.CreateAsyncScope();
+            var scopedDbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var link = await scopedDbContext.ShortLinks
+                .SingleOrDefaultAsync(shortLink => shortLink.ShortCode == code);
+            if (link is null)
+            {
+                return;
+            }
 
-        link.ClickCount++;
-        dbContext.ClickEvents.Add(new ClickEvent
-        {
-            ShortLinkId = link.Id,
-            ShortLink = link,
-            ClickedAt = DateTimeOffset.UtcNow,
-            Referrer = referrer,
-            UserAgent = userAgent
+            link.ClickCount++;
+            scopedDbContext.ClickEvents.Add(new ClickEvent
+            {
+                ShortLinkId = link.Id,
+                ShortLink = link,
+                ClickedAt = DateTimeOffset.UtcNow,
+                Referrer = referrer,
+                UserAgent = userAgent
+            });
+            await scopedDbContext.SaveChangesAsync();
         });
-        await dbContext.SaveChangesAsync(cancellationToken);
+        return Task.CompletedTask;
     }
 
-    private static LinkResponse Map(ShortLink link) =>
-        new(link.Id, link.ShortCode, link.OriginalUrl, link.CustomAlias,
+    private static ShortLinkResponse Map(ShortLink link) =>
+        new(link.Id, link.ShortCode, $"/{link.ShortCode}", link.OriginalUrl,
             link.CreatedAt, link.ExpiresAt, link.ClickCount);
 }
