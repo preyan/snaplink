@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added Phase 1 backend foundation: `ShortLink` and `ClickEvent` models, Base62 encoder, EF Core PostgreSQL `AppDbContext`, and raw PostgreSQL schema DDL.
 - Initialized Git repository and project folder structure (`.github`, `.vscode`, `database`, `docs`, `src`, `tests`).
 - Scaffolded .NET 10 Web API backend (`src/backend/SnapLink.Api`).
 - Scaffolded Angular frontend (`src/frontend`).

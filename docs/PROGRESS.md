@@ -1,7 +1,7 @@
 # SnapLink — Build Progress
 
 ## Current Status
-- **Active Phase:** Phase 1 — Backend Foundation
+- **Active Phase:** Phase 2 — Backend API Foundation
 - **Last Working Build:** Backend: Scaffolded | Frontend: Scaffolded
 - **Known Ports:** Backend HTTPS: `TBD` | Angular: `http://localhost:4200`
 
@@ -9,7 +9,7 @@
 - [x] Tooling verified (.NET 10, Node, Git Bash)
 - [x] Repo initialized, folders created, `CHANGELOG.md` & `.gitignore` added
 - [x] Copilot instructions, `ARCHITECTURE.md`, `UI_SPEC.md`, `PROGRESS.md` added
-- [ ] Phase 1: Models (`ShortLink`, `ClickEvent`), `Base62Encoder`, `AppDbContext`, `database/schema.sql`
+- [x] Phase 1: Models (`ShortLink`, `ClickEvent`), `Base62Encoder`, `AppDbContext`, `database/schema.sql`
 - [ ] Phase 2: DTOs, `LinkService` (`IMemoryCache`), `LinksController`, `RedirectController`, CORS
 - [ ] Phase 3: NeonDB `user-secrets` + EF Core `InitialCreate` migration
 - [ ] Phase 4: Angular minimal theme (`styles.scss`), `LinkService` (Signals), routing
