@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Completed QA automation across backend and frontend: 21 xUnit tests, Angular unit tests, and Playwright Chromium E2E coverage; live health/create/list/redirect/stats/delete flow verified.
 - Built the SnapLink Angular frontend foundation: standalone routed views, typed API service with RFC 7807 error handling, reactive link form, link management/copy/delete/toasts, QR modal, and analytics with Chart.js.
 - Connected SnapLink to the NeonDB production branch using local .NET user-secrets and applied the PostgreSQL schema; verified live health, create, list, redirect, stats, and delete flows end-to-end.
 - Implemented Phase 2 backend links API: requested create/list/stats/delete/redirect endpoints, Base62/custom aliases, memory-cache redirects, asynchronous click recording, and analytics DTOs.

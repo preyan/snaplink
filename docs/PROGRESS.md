@@ -1,8 +1,8 @@
 # SnapLink — Build Progress
 
 ## Current Status
-- **Active Phase:** Phase 7 — Open-source polish
-- **Last Working Build:** Backend: Phase 2 links API and Phase 3 NeonDB integration verified; Frontend: Scaffolded
+- **Active Phase:** QA complete — Phase 7 — Open-source polish
+- **Last Working Build:** Backend and frontend automated suites; live full-stack flow verified
 - **Known Ports:** Backend HTTPS: `TBD` | Angular: `http://localhost:4200`
 
 ## Checkpoints
@@ -19,3 +19,4 @@
 - [x] Phase 5: Home view, QR modal (`qrcode`), copy/delete controls, and toast notifications
 - [x] Phase 6: Analytics view (KPI cards, Chart.js 7-day bar chart, referrers, recent clicks)
 - [ ] Phase 7: Open-source polish (`LICENSE`, `CONTRIBUTING.md`, `README.md`, `vercel.json`)
+- [x] Automated QA: backend xUnit unit/integration suite, Angular unit suite, and Playwright Chromium E2E suite
