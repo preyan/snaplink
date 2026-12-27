@@ -1,4 +1,3 @@
-cat << 'EOF' > .gitignore
 # .NET
 bin/
 obj/
@@ -22,4 +21,3 @@ npm-debug.log*
 # OS / Editor
 .DS_Store
 Thumbs.db
-EOF

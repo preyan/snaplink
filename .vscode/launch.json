@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET 10: SnapLink.Api (Launch)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-backend",
+      "program": "${workspaceFolder}/src/backend/bin/Debug/net10.0/SnapLink.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/backend",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/src/backend/Views"
+      }
+    },
+    {
+      "name": ".NET 10: Attach to Running Process",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    },
+    {
+      "name": "Angular: Attach Chrome (Remote Debug 9222)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "urlFilter": "http://localhost:4200/*",
+      "webRoot": "${workspaceFolder}/src/frontend",
+      "sourceMaps": true
+    },
+    {
+      "name": "Angular: Launch Chrome (http://localhost:4200)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/src/frontend",
+      "runtimeArgs": [
+        "--remote-debugging-port=9222"
+      ],
+      "sourceMaps": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "SnapLink: Debug Full Stack",
+      "configurations": [
+        ".NET 10: SnapLink.Api (Launch)",
+        "Angular: Launch Chrome (http://localhost:4200)"
+      ],
+      "stopAll": true
+    }
+  ]
+}
