@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added GitHub CodeQL security analysis for C# and JavaScript/TypeScript on pushes, pull requests, and a weekly schedule.
 - Added backend container/Docker Compose deployment configuration and Angular Vercel SPA configuration.
 - Added GitHub Actions CI configuration for parallel backend, frontend, and Playwright jobs.
+- Added repository quality tooling: `.editorconfig`, Angular ESLint, Prettier, Husky, lint-staged, commitlint, `dotnet format`, and Dependabot.
+- Added open-source community documentation: README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, MIT LICENSE, pull request template, and issue templates.
+- Polished the README with upstream links, architecture, screenshots, Docker/Vercel guidance, CI badges, and release instructions.
+- Added Impeccable design polish across the Angular home and analytics views.
+- Added .NET xUnit unit and integration tests covering encoders, link service behavior, and API endpoints.
+- Added Angular unit tests and Playwright Chromium end-to-end coverage.
 - Completed QA automation across backend and frontend: 21 xUnit tests, Angular unit tests, and Playwright Chromium E2E coverage; live health/create/list/redirect/stats/delete flow verified.
 - Built the SnapLink Angular frontend foundation: standalone routed views, typed API service with RFC 7807 error handling, reactive link form, link management/copy/delete/toasts, QR modal, and analytics with Chart.js.
 - Connected SnapLink to the NeonDB production branch using local .NET user-secrets and applied the PostgreSQL schema; verified live health, create, list, redirect, stats, and delete flows end-to-end.

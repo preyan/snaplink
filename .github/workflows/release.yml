@@ -115,13 +115,38 @@ jobs:
     needs: [verify, publish-docker]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: Download frontend artifact
         uses: actions/download-artifact@v4
         with:
           name: snaplink-frontend-${{ needs.verify.outputs.release_tag }}
           path: release-assets
 
-      - name: Create GitHub Release
+      - name: Extract changelog section
+        shell: bash
+        run: |
+          TAG="${{ needs.verify.outputs.release_tag }}"
+          VERSION="${TAG#v}"
+          if awk "/^## \\[${VERSION}\\]/{found=1; next} /^## \\[/{if(found) exit} found" CHANGELOG.md > release-notes.md && [ -s release-notes.md ]; then
+            { echo "## Container image"; echo; echo "\`ghcr.io/preyan/snaplink-api:${TAG}\`"; echo; cat release-notes.md; } > release-notes-with-image.md
+            mv release-notes-with-image.md release-notes.md
+            echo "has_notes=true" >> "$GITHUB_ENV"
+          else
+            rm -f release-notes.md
+            echo "has_notes=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Create GitHub Release with changelog
+        if: env.has_notes == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.verify.outputs.release_tag }}
+          body_path: release-notes.md
+          files: release-assets/*
+
+      - name: Create GitHub Release with generated notes
+        if: env.has_notes != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.verify.outputs.release_tag }}
