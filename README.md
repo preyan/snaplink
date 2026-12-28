@@ -14,10 +14,13 @@
 [![Playwright](https://img.shields.io/badge/Playwright-E2E-45BA4B?style=flat-square&logo=playwright)](https://playwright.dev/)
 [![xUnit](https://img.shields.io/badge/xUnit-Tests-512BD4?style=flat-square)](https://xunit.net/)
 [![MIT License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
+[![CI](https://github.com/preyan/snaplink/actions/workflows/ci.yml/badge.svg)](https://github.com/preyan/snaplink/actions/workflows/ci.yml)
 
 </div>
 
-> CI is defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). A repository Actions badge requires a configured GitHub remote and owner/repository slug; no `origin` remote is currently configured in this checkout.
+CI is defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+Repository: [preyan/snaplink](https://github.com/preyan/snaplink) · Clone: `git clone https://github.com/preyan/snaplink.git`
 
 ## Features
 
@@ -83,6 +86,30 @@ flowchart LR
 ```
 
 </details>
+
+## Screenshots & Usage Guide
+
+### 1. Shorten a URL
+
+Enter `https://example.com`, optionally add a custom alias and expiration, then submit the form.
+
+![SnapLink home and created links list](docs/screenshots/01-home-create.png)
+
+### 2. Share & Generate a QR Code
+
+Copy the shortened link with one click or open **QR** to display and share/download the QR code.
+
+![SnapLink QR code modal](docs/screenshots/02-qr-modal.png)
+
+### 3. Track click analytics
+
+Open **Stats** to load `GET /api/links/{code}/stats` and inspect total clicks, seven-day daily trends, top referrers, and recent clicks.
+
+![SnapLink analytics view](docs/screenshots/03-analytics.png)
+
+### 4. Manage & delete links
+
+Delete a link from the list to remove it and evict its redirect cache entry; future redirects should return `404`.
 
 ## API Reference
 
