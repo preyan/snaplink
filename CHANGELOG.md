@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added the release pipeline for verified frontend artifacts, GHCR Docker publishing, and GitHub Releases.
 - Added GitHub CodeQL security analysis for C# and JavaScript/TypeScript on pushes, pull requests, and a weekly schedule.
 - Added backend container/Docker Compose deployment configuration and Angular Vercel SPA configuration.
 - Added GitHub Actions CI configuration for parallel backend, frontend, and Playwright jobs.

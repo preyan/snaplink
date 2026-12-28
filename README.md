@@ -16,6 +16,7 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
 [![CI](https://github.com/preyan/snaplink/actions/workflows/ci.yml/badge.svg)](https://github.com/preyan/snaplink/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/preyan/snaplink/actions/workflows/codeql.yml/badge.svg)](https://github.com/preyan/snaplink/actions/workflows/codeql.yml)
+[![Release](https://img.shields.io/github/v/release/preyan/snaplink?style=flat-square)](https://github.com/preyan/snaplink/releases)
 
 </div>
 
@@ -218,5 +219,16 @@ See [SECURITY.md](SECURITY.md) for reporting guidance.
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), review [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), follow Conventional Commits, and keep secrets out of Git.
+
+## Releasing
+
+Push a semantic version tag to start the release pipeline:
+
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The workflow verifies backend/frontend builds and tests, publishes `ghcr.io/preyan/snaplink-api:<tag>` and `latest`, and creates a GitHub Release with the Angular ZIP artifact.
 
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Changelog: [CHANGELOG.md](CHANGELOG.md) · License: [LICENSE](LICENSE)
