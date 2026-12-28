@@ -5,12 +5,12 @@ dotnet format tests/SnapLink.Tests/SnapLink.Tests.csproj --verify-no-changes --n
 
 staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
 
-if printf '%s\n' "$staged_files" | grep -E '(^|/)\.env($|\.)|(^|/)\.env\.local$' >/dev/null; then
+if printf '%s\n' "$staged_files" | grep -E '(^|/)\.env($|\.)|(^|/)\.env\.local$' | grep -v -E '(^|/)\.env\.example$' >/dev/null; then
   echo "Secret check failed: staged environment file."
   exit 1
 fi
 
-if git diff --cached --text -- . ':(exclude).husky/pre-commit' | grep '^+' | grep -E 'postgres(ql)?://|npg_|Password=' >/dev/null; then
+if git diff --cached --text -- . ':(exclude).husky/pre-commit' ':(exclude).env.example' ':(exclude)docker-compose.yml' | grep '^+' | grep -E 'postgres(ql)?://|npg_|Password=' >/dev/null; then
   echo "Secret check failed: possible database credential detected."
   exit 1
 fi

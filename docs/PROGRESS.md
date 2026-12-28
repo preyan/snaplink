@@ -21,3 +21,4 @@
 - [ ] Phase 7: Open-source polish (`LICENSE`, `CONTRIBUTING.md`, `README.md`, `vercel.json`)
 - [x] Automated QA: backend xUnit unit/integration suite, Angular unit suite, and Playwright Chromium E2E suite
 - [x] GitHub Actions CI workflow for backend build/format/tests, frontend lint/format/build/unit tests, and Playwright E2E
+- [x] Container and cloud deployment polish (backend Dockerfile, Compose profiles, Vercel SPA configuration)

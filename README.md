@@ -120,6 +120,39 @@ ng serve
 
 Frontend: `http://localhost:4200`
 
+## Deployment & Docker
+
+### Docker Compose
+
+Copy `.env.example` to `.env`, fill the Neon/PostgreSQL connection settings, then start the API:
+
+```powershell
+docker compose up --build api
+```
+
+NeonDB mode uses `ConnectionStrings__DefaultConnection` from the environment. For the optional self-hosted PostgreSQL profile:
+
+```powershell
+docker compose --profile local-db up --build
+```
+
+The local database profile mounts `database/schema.sql` at PostgreSQL initialization and uses the `POSTGRES_*` values from `.env.example`.
+
+The API container listens on port `8080` and exposes `/health`.
+
+### Deploy the API container
+
+Render, Fly.io, Railway, Azure Container Apps, or another container platform can build `src/backend/Dockerfile`. Configure:
+
+- `ConnectionStrings__DefaultConnection`
+- `Cors__AllowedOrigins`
+
+Set `Cors__AllowedOrigins` to the deployed frontend origin.
+
+### Deploy the frontend to Vercel
+
+Use `src/frontend` as the Vercel root directory. [vercel.json](src/frontend/vercel.json) uses `dist/frontend/browser` and includes SPA rewrites and baseline security headers. Update `src/frontend/src/environments/environment.prod.ts` with the deployed API origin.
+
 ## Quality and Testing
 
 | Layer | Command | Scope |

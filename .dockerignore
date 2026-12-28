@@ -1,0 +1,9 @@
+bin/
+obj/
+node_modules/
+.git/
+.env
+.env.*
+docs/
+playwright-report/
+test-results/
