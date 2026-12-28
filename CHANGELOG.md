@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28
+
 ### Added
 - Added the release pipeline for verified frontend artifacts, GHCR Docker publishing, and GitHub Releases.
 - Added GitHub CodeQL security analysis for C# and JavaScript/TypeScript on pushes, pull requests, and a weekly schedule.
