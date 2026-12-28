@@ -1,61 +1,94 @@
+<div align="center">
+
 # SnapLink
 
-SnapLink is a full-stack URL shortener built with .NET 10 ASP.NET Core, EF Core 10, PostgreSQL/NeonDB, Angular, Tailwind CSS, and Playwright.
+**A focused, full-stack URL shortener for fast sharing and click analytics.**
+
+[Features](#features) · [Architecture](#architecture) · [Quick Start](#quick-start) · [API Reference](#api-reference) · [Testing](#quality-and-testing) · [Contributing](#contributing)
+
+[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
+[![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular)](https://angular.dev/)
+[![PostgreSQL / NeonDB](https://img.shields.io/badge/PostgreSQL-NeonDB-4169E1?style=flat-square&logo=postgresql)](https://neon.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
+[![Playwright E2E](https://img.shields.io/badge/Playwright-E2E-45BA4B?style=flat-square&logo=playwright)](https://playwright.dev/)
+[![xUnit](https://img.shields.io/badge/xUnit-Tests-512BD4?style=flat-square)](https://xunit.net/)
+[![MIT License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
+
+<!-- ![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?style=flat-square) -->
+
+</div>
 
 ## Features
 
-- Base62 short codes and optional custom aliases
-- Optional link expiration
-- `IMemoryCache` redirect target caching
-- Click tracking and analytics via `GET /api/links/{code}/stats`
-- QR code modal
-- Paginated and ordered link listings
-- RFC 7807 `ProblemDetails` error responses
-- Partitioned `write-policy` and `redirect-policy` rate limiting
-- Configured CORS origins and security headers
-- Backend, frontend, and end-to-end automated test suites
+| Area | Capability |
+|---|---|
+| Short links | Base62 codes, optional custom aliases, and TTL expiration |
+| Redirects | `IMemoryCache` target caching and click-event recording |
+| Analytics | Daily 7-day counts, top referrers, recent clicks, and total clicks |
+| Frontend | QR modal, copy/delete actions, toasts, and monochrome responsive UI |
+| API errors | RFC 7807 `ProblemDetails` for invalid, missing, conflicted, expired, and rate-limited requests |
+| Resilience | Partitioned `write-policy` and `redirect-policy` rate limiting |
+| Security | Strict CORS configuration, forwarded headers, and security headers |
 
-## Tech Stack
+## Architecture
 
-- Backend: .NET 10 ASP.NET Core Web API, EF Core 10, Npgsql
-- Database: PostgreSQL on NeonDB
-- Frontend: Angular standalone components, Reactive Forms, Tailwind CSS
-- Testing: xUnit, Angular/Vitest, Playwright Chromium
+```mermaid
+flowchart LR
+    C["Client / Browser"] --> A["Angular UI"]
+    A --> API[".NET 10 ASP.NET Core API"]
+    API --> CACHE["IMemoryCache"]
+    API --> DB["NeonDB PostgreSQL"]
+    CACHE --> API
+```
 
-## Project Structure
+<details>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 .
 ├── src/
-│   ├── backend/          # ASP.NET Core API
-│   └── frontend/         # Angular application
+│   ├── backend/                 # .NET 10 ASP.NET Core API
+│   │   ├── Controllers/
+│   │   ├── DTOs/
+│   │   ├── Data/
+│   │   ├── Models/
+│   │   └── Services/
+│   └── frontend/                # Angular standalone application
+│       ├── e2e/
+│       └── src/app/
 ├── database/
-│   └── schema.sql        # PostgreSQL schema
+│   └── schema.sql               # PostgreSQL schema
 ├── tests/
-│   └── SnapLink.Tests/   # .NET unit and integration tests
-└── docs/                 # Architecture and project documentation
+│   └── SnapLink.Tests/          # xUnit unit and integration tests
+├── docs/                        # Architecture and project docs
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── CODE_OF_CONDUCT.md
+└── LICENSE
 ```
+
+</details>
 
 ## API Reference
 
-| Method | Route | Purpose |
-|---|---|---|
-| `GET` | `/health` | Health status |
-| `POST` | `/api/links` | Create a short link |
-| `GET` | `/api/links?page=1&pageSize=20` | Paginated, ordered link list |
-| `GET` | `/api/links/{code}/stats` | Link metadata and click analytics |
-| `DELETE` | `/api/links/{code}` | Delete a link |
-| `GET` | `/{code}` | Resolve and redirect a short code |
+| Method | Endpoint | Rate-limit policy | Description | Success | Common errors |
+|---|---|---|---|---|---|
+| `GET` | `/health` | Disabled | Backend health status | `200` | `503` |
+| `POST` | `/api/links` | `write-policy` | Create a Base62/custom-alias short link | `201` | `400`, `409`, `429` |
+| `GET` | `/api/links?page=1&pageSize=20` | None | Paginated, descending-created-at link list | `200` | `429` |
+| `GET` | `/api/links/{code}/stats` | None | Metadata and click analytics | `200` | `404` |
+| `DELETE` | `/api/links/{code}` | `write-policy` | Delete a link and evict its cache entry | `204` | `404`, `429` |
+| `GET` | `/{code}` | `redirect-policy` | Resolve target and redirect | `302` | `404`, `410`, `429` |
 
 Swagger/OpenAPI is available at `/swagger` in Development.
 
-## Local Setup
+## Quick Start
 
 ### Prerequisites
 
 - .NET 10 SDK
 - Node.js and npm
-- PostgreSQL/NeonDB connection details
+- A PostgreSQL/NeonDB database
 
 ### Backend
 
@@ -64,13 +97,14 @@ cd src/backend
 dotnet user-secrets init
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<Npgsql connection string>"
 
-# Apply database/schema.sql to your Neon/PostgreSQL database.
+# Apply database/schema.sql to the target PostgreSQL/NeonDB database.
 dotnet run --launch-profile http
 ```
 
-The API uses `http://localhost:5265` with the current launch profile. Swagger is available at `http://localhost:5265/swagger`.
+Default API URL: `http://localhost:5265`  
+Swagger: `http://localhost:5265/swagger`
 
-Do not place a real database password or connection string in `appsettings.json`.
+Keep real credentials out of `appsettings.json`.
 
 ### Frontend
 
@@ -80,29 +114,43 @@ npm install
 ng serve
 ```
 
-The frontend development server runs at `http://localhost:4200`.
+Frontend: `http://localhost:4200`
 
-## Testing
+## Quality and Testing
 
-```powershell
-# Backend
-dotnet test
+| Layer | Command | Scope |
+|---|---|---|
+| Backend build | `dotnet build` | ASP.NET Core/Npgsql compilation |
+| Backend tests | `dotnet test` | xUnit unit and integration tests |
+| Angular build | `npm run build` | Angular production bundle |
+| Angular tests | `ng test --watch=false` | Vitest/Angular unit specs |
+| Browser install | `npx playwright install chromium` | One-time Playwright browser setup |
+| End-to-end tests | `npx playwright test` | Chromium critical user journeys |
 
-# Angular unit tests
-cd src/frontend
-ng test --watch=false
-
-# Playwright
-npx playwright install chromium
-npx playwright test
-```
+Run these from `src/backend` for backend commands and `src/frontend` for Angular/Playwright commands, unless stated otherwise.
 
 ## Security
 
-- Database credentials should remain in local .NET user-secrets.
-- Production deployments should receive database credentials through environment variables or their secret-management platform.
-- Never commit `.env`, `.env.local`, `*.secret`, Neon configuration containing secrets, API keys, or private keys.
+- Local database credentials belong in .NET user-secrets.
+- Production credentials should come from environment variables or a secret-management platform.
+- SnapLink applies partitioned rate limiting, strict CORS configuration, forwarded-header handling, and `X-Content-Type-Options`, `X-Frame-Options`, and `Referrer-Policy` response headers.
+- Never commit `.env`, `.env.local`, `*.secret`, tokens, private keys, or database passwords.
+
+See [SECURITY.md](SECURITY.md) for responsible reporting.
+
+## Roadmap
+
+- [x] Phases 1–3: backend foundation, links API, and NeonDB setup
+- [x] Angular UI and analytics foundation
+- [x] Backend, Angular, and Playwright automated QA layers
+- [ ] CI/CD workflow
+- [ ] Docker/container deployment
+- [ ] Vercel/cloud deployment
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), follow the repository's Conventional Commit convention, and keep secrets out of Git.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).
