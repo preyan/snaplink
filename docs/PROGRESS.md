@@ -20,3 +20,4 @@
 - [x] Phase 6: Analytics view (KPI cards, Chart.js 7-day bar chart, referrers, recent clicks)
 - [ ] Phase 7: Open-source polish (`LICENSE`, `CONTRIBUTING.md`, `README.md`, `vercel.json`)
 - [x] Automated QA: backend xUnit unit/integration suite, Angular unit suite, and Playwright Chromium E2E suite
+- [x] GitHub Actions CI workflow for backend build/format/tests, frontend lint/format/build/unit tests, and Playwright E2E

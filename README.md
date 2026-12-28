@@ -16,7 +16,9 @@
 [![Code Style](https://img.shields.io/badge/code%20style-Prettier-F7B93E?style=flat-square&logo=prettier)](https://prettier.io/)
 [![Commits](https://img.shields.io/badge/commits-Conventional-111827?style=flat-square)](https://www.conventionalcommits.org/)
 
-<!-- ![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?style=flat-square) -->
+<!-- No GitHub remote is configured; uncomment and replace OWNER/REPO once this repository has a remote:
+![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?style=flat-square)
+-->
 
 </div>
 
