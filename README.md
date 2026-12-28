@@ -15,6 +15,7 @@
 [![xUnit](https://img.shields.io/badge/xUnit-Tests-512BD4?style=flat-square)](https://xunit.net/)
 [![MIT License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
 [![CI](https://github.com/preyan/snaplink/actions/workflows/ci.yml/badge.svg)](https://github.com/preyan/snaplink/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/preyan/snaplink/actions/workflows/codeql.yml/badge.svg)](https://github.com/preyan/snaplink/actions/workflows/codeql.yml)
 
 </div>
 

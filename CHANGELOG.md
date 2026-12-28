@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Added GitHub CodeQL security analysis for C# and JavaScript/TypeScript on pushes, pull requests, and a weekly schedule.
 - Added backend container/Docker Compose deployment configuration and Angular Vercel SPA configuration.
 - Added GitHub Actions CI configuration for parallel backend, frontend, and Playwright jobs.
 - Completed QA automation across backend and frontend: 21 xUnit tests, Angular unit tests, and Playwright Chromium E2E coverage; live health/create/list/redirect/stats/delete flow verified.
