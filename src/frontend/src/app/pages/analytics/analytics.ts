@@ -11,7 +11,7 @@ Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip);
   standalone: true,
   imports: [CommonModule, RouterLink],
   templateUrl: './analytics.html',
-  styleUrl: './analytics.scss'
+  styleUrl: './analytics.scss',
 })
 export class Analytics {
   private readonly route = inject(ActivatedRoute);
@@ -40,7 +40,7 @@ export class Analytics {
       error: (error: LinkApiError) => {
         this.error.set(error.message);
         this.loading.set(false);
-      }
+      },
     });
   }
 
@@ -50,18 +50,25 @@ export class Analytics {
     this.chart = new Chart(this.chartCanvas.nativeElement, {
       type: 'bar',
       data: {
-        labels: this.stats()!.dailyClicks.map((item) => new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })),
-        datasets: [{
-          data: this.stats()!.dailyClicks.map((item) => item.count),
-          backgroundColor: '#18181b',
-          borderRadius: 0
-        }]
+        labels: this.stats()!.dailyClicks.map((item) =>
+          new Date(item.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+        ),
+        datasets: [
+          {
+            data: this.stats()!.dailyClicks.map((item) => item.count),
+            backgroundColor: '#18181b',
+            borderRadius: 0,
+          },
+        ],
       },
       options: {
         responsive: true,
         plugins: { tooltip: { enabled: true } },
-        scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { precision: 0 } } }
-      }
+        scales: {
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, ticks: { precision: 0 } },
+        },
+      },
     });
   }
 }

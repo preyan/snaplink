@@ -1,11 +1,18 @@
 <section aria-labelledby="home-title">
   <h1 id="home-title" class="text-3xl font-semibold tracking-tight">Shorten a link</h1>
-  <p class="mt-2 text-sm text-[var(--text-secondary)]">Create, manage, and inspect SnapLink URLs.</p>
+  <p class="mt-2 text-sm text-[var(--text-secondary)]">
+    Create, manage, and inspect SnapLink URLs.
+  </p>
 
   <form class="mt-8 border border-[var(--border)] p-5" [formGroup]="form" (ngSubmit)="create()">
     <label class="block text-sm font-medium" for="longUrl">Long URL</label>
-    <input id="longUrl" formControlName="longUrl" type="url" placeholder="https://example.com"
-      class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5" />
+    <input
+      id="longUrl"
+      formControlName="longUrl"
+      type="url"
+      placeholder="https://example.com"
+      class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
+    />
     @if (form.controls.longUrl.touched && form.controls.longUrl.invalid) {
       <p class="mt-2 text-sm" role="alert">Enter an http:// or https:// URL.</p>
     }
@@ -13,11 +20,20 @@
     <details class="mt-4">
       <summary class="cursor-pointer text-sm font-medium">Advanced options</summary>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
-        <label class="text-sm">Custom alias
-          <input formControlName="customAlias" class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5" />
+        <label class="text-sm"
+          >Custom alias
+          <input
+            formControlName="customAlias"
+            class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
+          />
         </label>
-        <label class="text-sm">Expires at
-          <input formControlName="expiresAt" type="datetime-local" class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5" />
+        <label class="text-sm"
+          >Expires at
+          <input
+            formControlName="expiresAt"
+            type="datetime-local"
+            class="mt-2 w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
+          />
         </label>
       </div>
     </details>
@@ -25,7 +41,11 @@
     @if (error()) {
       <p class="mt-4 text-sm text-red-700" role="alert">{{ error() }}</p>
     }
-    <button type="submit" [disabled]="loading()" class="mt-5 border border-[var(--accent)] bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--accent-text)] disabled:opacity-50">
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="mt-5 border border-[var(--accent)] bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-[var(--accent-text)] disabled:opacity-50"
+    >
       Shorten link
     </button>
   </form>
@@ -36,12 +56,18 @@
   @if (loading()) {
     <p class="mt-4 text-sm text-[var(--text-secondary)]">Loading links...</p>
   } @else if (links().length === 0) {
-    <p class="mt-4 border border-[var(--border)] p-5 text-sm text-[var(--text-secondary)]">No links yet.</p>
+    <p class="mt-4 border border-[var(--border)] p-5 text-sm text-[var(--text-secondary)]">
+      No links yet.
+    </p>
   } @else {
     <div class="mt-4 overflow-x-auto border border-[var(--border)]">
       <table class="w-full text-left text-sm">
         <thead class="border-b border-[var(--border)] text-[var(--text-secondary)]">
-          <tr><th class="px-4 py-3">Short URL</th><th class="px-4 py-3">Clicks</th><th class="px-4 py-3">Actions</th></tr>
+          <tr>
+            <th class="px-4 py-3">Short URL</th>
+            <th class="px-4 py-3">Clicks</th>
+            <th class="px-4 py-3">Actions</th>
+          </tr>
         </thead>
         <tbody>
           @for (link of links(); track link.id) {
@@ -50,10 +76,32 @@
               <td class="px-4 py-3 font-mono">{{ link.clickCount }}</td>
               <td class="px-4 py-3">
                 <div class="flex gap-2">
-                  <button type="button" (click)="copy(link)" class="border border-[var(--border)] px-2 py-1">Copy</button>
-                  <button type="button" (click)="openQr(link)" class="border border-[var(--border)] px-2 py-1">QR</button>
-                  <a [routerLink]="['/analytics', link.shortCode]" class="border border-[var(--border)] px-2 py-1">Stats</a>
-                  <button type="button" (click)="deleteLink(link)" class="border border-[var(--border)] px-2 py-1">Delete</button>
+                  <button
+                    type="button"
+                    (click)="copy(link)"
+                    class="border border-[var(--border)] px-2 py-1"
+                  >
+                    Copy
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openQr(link)"
+                    class="border border-[var(--border)] px-2 py-1"
+                  >
+                    QR
+                  </button>
+                  <a
+                    [routerLink]="['/analytics', link.shortCode]"
+                    class="border border-[var(--border)] px-2 py-1"
+                    >Stats</a
+                  >
+                  <button
+                    type="button"
+                    (click)="deleteLink(link)"
+                    class="border border-[var(--border)] px-2 py-1"
+                  >
+                    Delete
+                  </button>
                 </div>
               </td>
             </tr>
@@ -65,17 +113,38 @@
 </section>
 
 @if (qrLink()) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5" role="dialog" aria-modal="true" aria-label="QR code">
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-label="QR code"
+  >
     <div class="border border-[var(--border)] bg-[var(--bg)] p-5">
       <div class="flex items-center justify-between gap-6">
         <h2 class="font-semibold">QR code</h2>
-        <button type="button" (click)="closeQr()" aria-label="Close QR modal" class="border border-[var(--border)] px-2 py-1">Close</button>
+        <button
+          type="button"
+          (click)="closeQr()"
+          aria-label="Close QR modal"
+          class="border border-[var(--border)] px-2 py-1"
+        >
+          Close
+        </button>
       </div>
-      <img [src]="qrCode()" [alt]="'QR code for ' + shortUrl(qrLink()!)" class="mt-4 h-[280px] w-[280px]" />
+      <img
+        [src]="qrCode()"
+        [alt]="'QR code for ' + shortUrl(qrLink()!)"
+        class="mt-4 h-[280px] w-[280px]"
+      />
     </div>
   </div>
 }
 
 @if (toast()) {
-  <div class="fixed bottom-5 right-5 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm shadow-sm" role="status">{{ toast() }}</div>
+  <div
+    class="fixed bottom-5 right-5 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm shadow-sm"
+    role="status"
+  >
+    {{ toast() }}
+  </div>
 }

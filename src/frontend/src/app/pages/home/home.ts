@@ -1,6 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { toDataURL } from 'qrcode';
 import { environment } from '../../../environments/environment';
@@ -11,7 +17,7 @@ import { LinkApiError, LinkService } from '../../services/link.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './home.html',
-  styleUrl: './home.scss'
+  styleUrl: './home.scss',
 })
 export class Home {
   private readonly fb = inject(FormBuilder);
@@ -25,16 +31,22 @@ export class Home {
   protected readonly qrLink = signal<ShortLinkResponse | null>(null);
 
   protected readonly form = this.fb.nonNullable.group({
-    longUrl: ['', [Validators.required, (control: AbstractControl): ValidationErrors | null => {
-      try {
-        const url = new URL(control.value);
-        return url.protocol === 'http:' || url.protocol === 'https:' ? null : { scheme: true };
-      } catch {
-        return { url: true };
-      }
-    }]],
+    longUrl: [
+      '',
+      [
+        Validators.required,
+        (control: AbstractControl): ValidationErrors | null => {
+          try {
+            const url = new URL(control.value);
+            return url.protocol === 'http:' || url.protocol === 'https:' ? null : { scheme: true };
+          } catch {
+            return { url: true };
+          }
+        },
+      ],
+    ],
     customAlias: [''],
-    expiresAt: ['']
+    expiresAt: [''],
   });
 
   constructor() {
@@ -46,7 +58,7 @@ export class Home {
     this.linkService.list().subscribe({
       next: (response) => this.links.set(response.items),
       error: (error: LinkApiError) => this.error.set(error.message),
-      complete: () => this.loading.set(false)
+      complete: () => this.loading.set(false),
     });
   }
 
@@ -60,7 +72,7 @@ export class Home {
     const request = {
       longUrl: value.longUrl,
       customAlias: value.customAlias || undefined,
-      expiresAt: value.expiresAt ? new Date(value.expiresAt).toISOString() : undefined
+      expiresAt: value.expiresAt ? new Date(value.expiresAt).toISOString() : undefined,
     };
 
     this.loading.set(true);
@@ -73,7 +85,7 @@ export class Home {
       error: (error: LinkApiError) => {
         this.error.set(error.message);
         this.loading.set(false);
-      }
+      },
     });
   }
 
@@ -84,7 +96,7 @@ export class Home {
         this.links.update((items) => items.filter((item) => item.id !== link.id));
         this.showToast('Short link deleted');
       },
-      error: (error: LinkApiError) => this.error.set(error.message)
+      error: (error: LinkApiError) => this.error.set(error.message),
     });
   }
 

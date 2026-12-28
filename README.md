@@ -13,6 +13,8 @@
 [![Playwright E2E](https://img.shields.io/badge/Playwright-E2E-45BA4B?style=flat-square&logo=playwright)](https://playwright.dev/)
 [![xUnit](https://img.shields.io/badge/xUnit-Tests-512BD4?style=flat-square)](https://xunit.net/)
 [![MIT License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
+[![Code Style](https://img.shields.io/badge/code%20style-Prettier-F7B93E?style=flat-square&logo=prettier)](https://prettier.io/)
+[![Commits](https://img.shields.io/badge/commits-Conventional-111827?style=flat-square)](https://www.conventionalcommits.org/)
 
 <!-- ![CI](https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?style=flat-square) -->
 
@@ -128,6 +130,23 @@ Frontend: `http://localhost:4200`
 | End-to-end tests | `npx playwright test` | Chromium critical user journeys |
 
 Run these from `src/backend` for backend commands and `src/frontend` for Angular/Playwright commands, unless stated otherwise.
+
+## Code Quality & Tooling
+
+- `.editorconfig` provides shared UTF-8, line-ending, indentation, C#, TypeScript, HTML, JSON, and Markdown formatting defaults.
+- Angular ESLint and Prettier cover frontend linting and formatting.
+- Husky runs commit and staged-file checks; commitlint enforces Conventional Commits.
+- `dotnet format --verify-no-changes` checks staged backend/test C# formatting.
+- Dependabot monitors NuGet, npm, and GitHub Actions dependencies weekly.
+
+Useful frontend commands:
+
+```powershell
+cd src/frontend
+npm run lint
+npm run format
+npm run format:check
+```
 
 ## Security
 

@@ -19,7 +19,7 @@ public sealed class SnapLinkWebApplicationFactory : WebApplicationFactory<Progra
         {
             config.AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["ConnectionStrings:DefaultConnection"] = "Host=localhost;Database=test;Username=test;Password=test"
+                ["ConnectionStrings:DefaultConnection"] = "Host=localhost;Database=test;Username=test"
             });
         });
 

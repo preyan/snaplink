@@ -43,6 +43,16 @@ Apply `database/schema.sql` to the target PostgreSQL database before exercising 
   npx playwright test
   ```
 
+Frontend lint/format checks are also available:
+
+```powershell
+cd src/frontend
+npm run lint
+npm run format:check
+```
+
+Repository hooks run Prettier/Angular ESLint for staged frontend files, `dotnet format --verify-no-changes` for backend/test C#, and lightweight secret checks. Keep `.editorconfig` formatting and Conventional Commit subjects consistent.
+
 ## Conventional Commits
 
 Use a concise Conventional Commit subject:
