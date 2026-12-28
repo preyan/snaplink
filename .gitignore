@@ -18,6 +18,10 @@ npm-debug.log*
 .env.*
 *.secret
 
+# Test artifacts
+playwright-report/
+test-results/
+
 # OS / Editor
 .DS_Store
 Thumbs.db
